@@ -1,6 +1,23 @@
+import { readFileSync } from "fs";
+
 export async function load({ params }) {
-    // we get params.slug as input here and can decide what to do wit it
+    // Load dish data from JSON file
+    const dishDataJson = readFileSync("static/data/dishes.json", "utf-8");
+    const dishData = JSON.parse(dishDataJson);
+    
+    // Get dish data for the specific slug
+    const dish = dishData[params.slug];
+    
     return {
-        sceneFile: "assets/" + params.slug + ".glb"
+        sceneFile: dish?.model || `assets/${params.slug}.glb`,
+        dish: dish || {
+            name: params.slug,
+            price: "$0.00",
+            description: "No description available",
+            ingredients: [],
+            image: "",
+            model: `assets/${params.slug}.glb`
+        },
+        slug: params.slug
     };
 }

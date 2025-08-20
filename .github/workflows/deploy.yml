@@ -1,53 +1,51 @@
-name: Test Deployment
+name: Build and Deploy to Needle Cloud
 
 on:
   push:
-    branches: ["test"]
+    branches: ["main"]
+
   workflow_dispatch:
-    inputs:
-        webhookUrl:
-          description: 'Webhook URL for notifications'
-          required: false
 
 # Allow one concurrent deployment
 concurrency:
-  group: "pages"
+  group: "deploy"
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Website
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           lfs: true
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20.x'
           cache: 'npm'
+        
       - run: npm ci
       - name: Build
         run: npm run build
         env:
           NEEDLE_CLOUD_TOKEN: ${{ secrets.NEEDLE_CLOUD_TOKEN }}
 
+      # Deploy to Needle Cloud
       - name: Deploy to Needle Cloud
-        uses: needle-tools/deploy-to-needle-cloud-action@v1.2
+        uses: needle-tools/deploy-to-needle-cloud-action@v1
         id: deploy
         with:
             token: ${{ secrets.NEEDLE_CLOUD_TOKEN }}
             dir: ./build
-            next: true
-            name: sveltekit-template-test
-            webhookUrl: ${{ inputs.webhookUrl || secrets.DISCORD_WEBHOOK }}
-        
+            webhookUrl: ${{ secrets.WEBHOOK_URL }}
+
+      # Display the deployment URL
       - name: Display deployment URL
         run: |
           echo "::notice title=Deployment URL::Deployed to ${{ steps.deploy.outputs.url }}"
-          
-
-
-    
 

@@ -62,7 +62,7 @@ MonoBehaviour:
   createVRButton: 0
   createARButton: 1
   createSendToQuestButton: 0
-  createQRCode: 1
+  createQRCode: 0
   usePlacementReticle: 1
   customARPlacementReticle: {fileID: 0}
   usePlacementAdjustment: 1
