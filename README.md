@@ -28,11 +28,17 @@ ar-restaurant-example/
 │   │   ├── data/dishes.json    # Dish data
 │   │   └── images/             # Preview images
 │   └── package.json
-├── Needle AR Restaurant Example/ # Unity project with Needle Engine
+├── Unity Project/ # Unity project with Needle Engine
 └── README.md
 ```
 
 ## 🚀 Quick Start
+
+1. Open the Unity project in `Unity Project/` and click Play
+2. Your local browser starts and you're already setup for adding new dishes
+
+
+### Manual flow
 
 ```bash
 # Clone and install
@@ -44,12 +50,12 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser.
+Open `http://localhost:5173` in your browser (or use the ip address to be able to open the local website on your phone).
 
 ## 🎨 Adding New Dishes
 
 ### 1. Unity Setup
-1. Open `Needle AR Restaurant Example/` Unity project
+1. Open the Unity project in `Unity Project/`
 2. Add a new Dish Prefab to the scene and give it a unique name
 3. Add your model inside the Dish Prefab instance
 4. Needle Engine automatically exports individual GLTF files when you click Play or save the scene
