@@ -1,0 +1,9 @@
+﻿.idea
+**/Logs
+**/Library
+**/obj
+**/*.sln
+**/*.csproj
+**/UserSettings
+**/Temp
+**/Build*
