@@ -25,7 +25,20 @@
                 NeedleXRSession = needleModule.NeedleXRSession;
                 WebXR = needleModule.WebXR;
                 await checkARSupport();
-
+                needleModule.onStart((ctx) => {
+                    const orbit = ctx.mainCamera?.getComponent(
+                        needleModule.OrbitControls,
+                    );
+                    if (orbit) {
+                        orbit.autoFit = false;
+                        setTimeout(() => {
+                            orbit.fitCamera({
+                                immediate: false,
+                                fitOffset: .5,
+                            });
+                        }, 200);
+                    }
+                });
             } catch (error) {
                 console.error("Error loading Needle Engine:", error);
                 // Fallback: assume AR is not supported and show QR code
@@ -89,20 +102,23 @@
             <div class="model-space">
                 <NeedleEngine
                     background-image="transparent"
+                    environment-image="studio"
+                    contact-shadows
+                    tonemapping="linear"
                     src="{base}/{data.sceneFile}"
                 />
             </div>
 
             {#if isCheckingSupport}
-                <button class="ar-button checking" disabled>
+                <button class="ar-section ar-button checking" disabled>
                     ⏳ Checking AR support...
                 </button>
             {:else if isARSupported}
-                <button class="ar-button" on:click={openInAR}>
+                <button class="ar-section ar-button" on:click={openInAR}>
                     🥽 Open in AR
                 </button>
             {:else}
-                <div class="button-group">
+                <div class="ar-section button-group">
                     <button class="qr-button" on:click={createQRCode}>
                         📱 Open on Phone
                     </button>
@@ -211,7 +227,6 @@
         height: 400px;
         margin-bottom: 20px;
         border-radius: 12px;
-        background: #f8f8f8;
         overflow: hidden;
         position: relative;
     }
@@ -220,6 +235,10 @@
         width: 100%;
         height: 100%;
         border-radius: 12px;
+    }
+
+    .ar-section {
+        margin-bottom: 20px;
     }
 
     .ar-button {

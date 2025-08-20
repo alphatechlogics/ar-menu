@@ -18,8 +18,6 @@ export async function load(args) {
         slug: dish.slug
     }));
 
-    console.log(entries);
-
     return {
         entries: entries
     };
