@@ -488,6 +488,18 @@ PrefabInstance:
       value: extra_chocolate_marshmallow_cupcake
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: c26c1f98a5395674991a1731f0691969, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.11612
+      objectReference: {fileID: 0}
+    - target: {fileID: 8897093224900880590, guid: c26c1f98a5395674991a1731f0691969, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.11612
+      objectReference: {fileID: 0}
+    - target: {fileID: 8897093224900880590, guid: c26c1f98a5395674991a1731f0691969, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.11612
+      objectReference: {fileID: 0}
+    - target: {fileID: 8897093224900880590, guid: c26c1f98a5395674991a1731f0691969, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.06808
       objectReference: {fileID: 0}
@@ -607,7 +619,7 @@ MonoBehaviour:
   ExportOnSave: 1
   AutoCompress: 0
   Dependencies: []
-  CloudName: 
+  CloudName: Scenes
   CloudTeam: 
 --- !u!4 &2125035464
 Transform:

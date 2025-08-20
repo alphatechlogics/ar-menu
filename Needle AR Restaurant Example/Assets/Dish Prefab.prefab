@@ -60,7 +60,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Needle.Engine::Needle.Engine.WebXR
   createVRButton: 0
-  createARButton: 1
+  createARButton: 0
   createSendToQuestButton: 0
   createQRCode: 0
   usePlacementReticle: 1
@@ -68,7 +68,7 @@ MonoBehaviour:
   usePlacementAdjustment: 1
   arScale: 1
   autoPlace: 1
-  autoCenter: 0
+  autoCenter: 1
   useXRAnchor: 0
   useQuicklookExport: 1
   useDepthSensing: 0
