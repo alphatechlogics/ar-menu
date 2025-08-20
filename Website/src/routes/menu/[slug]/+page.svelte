@@ -4,50 +4,48 @@
     import { page } from "$app/stores";
     import { base } from "$app/paths";
     import NeedleEngine from "../../../components/NeedleEngine.svelte";
-    
+
     export let data;
-    
+
     let NeedleXRSession: any;
     let WebXR: any;
     let isARSupported = false;
     let isCheckingSupport = true;
     let showQROverlay = false;
     let currentUrl = "";
-    
+
     onMount(async () => {
         if (browser) {
             // Set current URL for QR code
             currentUrl = window.location.href;
-            
+
             try {
                 // Import Needle Engine modules only on the client side
                 const needleModule = await import("@needle-tools/engine");
                 NeedleXRSession = needleModule.NeedleXRSession;
                 WebXR = needleModule.WebXR;
-                
-                // Check AR support
                 await checkARSupport();
+
             } catch (error) {
                 console.error("Error loading Needle Engine:", error);
+                // Fallback: assume AR is not supported and show QR code
+                isARSupported = false;
                 isCheckingSupport = false;
             }
         }
     });
-    
+
     async function checkARSupport() {
         try {
-            if (NeedleXRSession) {
-                // Check if AR is supported using Needle Engine's AR support detection
-                isARSupported = await NeedleXRSession.isSupported("immersive-ar");
-            }
+            // Check if AR is supported using Needle Engine's AR support detection
+            isARSupported = await NeedleXRSession.isARSupported();
         } catch (error) {
-            console.log("AR support check failed:", error);
             isARSupported = false;
         } finally {
             isCheckingSupport = false;
         }
     }
-    
+
     async function openInAR() {
         if (NeedleXRSession && browser && isARSupported) {
             try {
@@ -58,25 +56,28 @@
             }
         }
     }
-    
+
     function createQRCode() {
         if (browser) {
             // Show QR overlay instead of opening new window
             showQROverlay = true;
         }
     }
-    
+
     function closeQROverlay() {
         showQROverlay = false;
     }
-    
+
     function copyToClipboard() {
         if (browser && navigator.clipboard) {
-            navigator.clipboard.writeText(currentUrl).then(() => {
-                alert('URL copied to clipboard!');
-            }).catch(() => {
-                alert('Failed to copy URL');
-            });
+            navigator.clipboard
+                .writeText(currentUrl)
+                .then(() => {
+                    alert("URL copied to clipboard!");
+                })
+                .catch(() => {
+                    alert("Failed to copy URL");
+                });
         }
     }
 </script>
@@ -86,9 +87,12 @@
         <div class="model-section">
             <!-- 3D model will be rendered here by the layout -->
             <div class="model-space">
-                <NeedleEngine src="{base}/{data.sceneFile}" />
+                <NeedleEngine
+                    background-image="transparent"
+                    src="{base}/{data.sceneFile}"
+                />
             </div>
-            
+
             {#if isCheckingSupport}
                 <button class="ar-button checking" disabled>
                     ⏳ Checking AR support...
@@ -102,22 +106,25 @@
                     <button class="qr-button" on:click={createQRCode}>
                         📱 Open on Phone
                     </button>
-                    <p class="ar-info">AR not supported on this device. Scan QR code with your phone to view in AR!</p>
+                    <p class="ar-info">
+                        AR not supported on this device. Scan QR code with your
+                        phone to view in AR!
+                    </p>
                 </div>
             {/if}
         </div>
-        
+
         <div class="info-section">
             <div class="dish-header">
                 <h1 class="dish-title">{data.dish.name}</h1>
                 <p class="dish-price">{data.dish.price}</p>
             </div>
-            
+
             <div class="dish-description">
                 <h3>Description</h3>
                 <p>{data.dish.description}</p>
             </div>
-            
+
             {#if data.dish.ingredients && data.dish.ingredients.length > 0}
                 <div class="ingredients">
                     <h3>Ingredients</h3>
@@ -128,7 +135,7 @@
                     </ul>
                 </div>
             {/if}
-            
+
             <div class="actions">
                 <a href="/menu" class="back-button">← Back to Menu</a>
             </div>
@@ -138,27 +145,40 @@
 
 <!-- QR Code Overlay -->
 {#if showQROverlay}
-    <div class="qr-overlay" on:click={closeQROverlay} on:keydown={(e) => e.key === 'Escape' && closeQROverlay()}>
+    <div
+        class="qr-overlay"
+        on:click={closeQROverlay}
+        on:keydown={(e) => e.key === "Escape" && closeQROverlay()}
+    >
         <div class="qr-popup" on:click|stopPropagation>
             <button class="close-button" on:click={closeQROverlay}>×</button>
-            
+
             <div class="qr-content">
                 <h3>📱 Scan with your phone</h3>
-                <p class="qr-instructions">Point your phone's camera at this QR code to open this page in AR</p>
-                
+                <p class="qr-instructions">
+                    Point your phone's camera at this QR code to open this page
+                    in AR
+                </p>
+
                 <div class="qr-code-container">
-                    <img 
-                        src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data={encodeURIComponent(currentUrl)}" 
+                    <img
+                        src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data={encodeURIComponent(
+                            currentUrl,
+                        )}"
                         alt="QR Code for {currentUrl}"
                         class="qr-code-image"
                     />
                 </div>
-                
+
                 <div class="url-section">
                     <p class="url-label">Or visit this URL:</p>
                     <div class="url-container">
                         <span class="url-text">{currentUrl}</span>
-                        <button class="copy-button" on:click={copyToClipboard} title="Copy to clipboard">
+                        <button
+                            class="copy-button"
+                            on:click={copyToClipboard}
+                            title="Copy to clipboard"
+                        >
                             📋
                         </button>
                     </div>
@@ -212,7 +232,9 @@
         font-size: 1.1rem;
         font-weight: bold;
         cursor: pointer;
-        transition: transform 0.2s, box-shadow 0.2s;
+        transition:
+            transform 0.2s,
+            box-shadow 0.2s;
     }
 
     .ar-button:hover:not(:disabled) {
@@ -239,7 +261,9 @@
         font-size: 1.1rem;
         font-weight: bold;
         cursor: pointer;
-        transition: transform 0.2s, box-shadow 0.2s;
+        transition:
+            transform 0.2s,
+            box-shadow 0.2s;
         margin-bottom: 12px;
     }
 
@@ -465,7 +489,7 @@
             grid-template-columns: 1fr;
             gap: 20px;
         }
-        
+
         .model-section {
             position: relative;
             order: 1;
@@ -474,15 +498,15 @@
         .info-section {
             order: 2;
         }
-        
+
         .model-space {
             height: 300px;
         }
-        
+
         .dish-title {
             font-size: 2rem;
         }
-        
+
         .dish-price {
             font-size: 1.6rem;
         }
