@@ -28,6 +28,7 @@ jobs:
         with:
           node-version: '20.x'
           cache: 'npm'
+          cache-dependency-path: 'Website/package-lock.json'
         
       - run: npm ci
       - name: Build
@@ -41,7 +42,7 @@ jobs:
         id: deploy
         with:
             token: ${{ secrets.NEEDLE_CLOUD_TOKEN }}
-            dir: ./build
+            dir: Website/build
             webhookUrl: ${{ secrets.WEBHOOK_URL }}
 
       # Display the deployment URL
