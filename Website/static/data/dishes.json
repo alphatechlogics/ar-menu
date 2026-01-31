@@ -25,5 +25,46 @@
     "image": "artisan-pizza.svg",
     "model": "assets/pizza.glb",
     "slug": "pizza"
+  },
+
+  "coffee": {
+    "name": "Artisan Coffee",
+    "price": "$4.50",
+    "description": "Freshly brewed coffee made from premium Arabica beans with rich, smooth flavor.",
+    "ingredients": ["Arabica coffee beans", "Filtered water", "Optional: Milk", "Optional: Sugar"],
+    "image": "coffee.svg",
+    "model": "assets/coffee.glb",
+    "slug": "coffee"
+  },
+
+  "pasta": {
+    "name": "Italian Pasta",
+    "price": "$14.99",
+    "description": "Authentic Italian pasta with a rich tomato sauce, fresh herbs, and parmesan cheese.",
+    "ingredients": ["Pasta", "Tomato sauce", "Garlic", "Olive oil", "Fresh basil", "Parmesan cheese", "Black pepper"],
+    "image": "pasta.svg",
+    "model": "assets/pasta.glb",
+    "slug": "pasta"
+  },
+
+  "shoes": {
+    "name": "Adidas SuperNova",
+    "price": "$105.99",
+    "description": "Original Adidas Shoes.",
+    "ingredients": ["Pasta", "Tomato sauce", "Garlic", "Olive oil", "Fresh basil", "Parmesan cheese", "Black pepper"],
+    "image": "shoes.svg",
+    "model": "assets/shoes.glb",
+    "slug": "shoes"
+  },
+
+  "zingerBurger": {
+    "name": "KFC Zinger Burger",
+    "price": "$8.99",
+    "description": "Crispy fried chicken fillet with spicy zinger sauce, lettuce, and mayo in a toasted bun.",
+    "ingredients": ["Chicken fillet", "Zinger sauce", "Lettuce", "Mayonnaise", "Sesame bun", "Pickles"],
+    "image": "zinger-burger.svg",
+    "model": "assets/zingerBurger.glb",
+    "slug": "zingerBurger"
   }
+
 }

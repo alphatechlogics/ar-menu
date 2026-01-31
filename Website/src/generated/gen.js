@@ -16,6 +16,10 @@ needle_exported_files.push("assets/nigiri.glb?v=1755691839714");
 needle_exported_files.push("assets/pizza.glb?v=1755691839714");
 
 needle_exported_files.push("assets/chocolateMarshmallow.glb?v=1755691839714");
+needle_exported_files.push("assets/zingerBurger.glb?v=1755691839714");
+needle_exported_files.push("assets/coffee.glb?v=1755691839714");
+needle_exported_files.push("assets/pasta.glb?v=1755691839714");
+needle_exported_files.push("assets/shoes.glb?v=1755691839714");
 
 document.addEventListener("DOMContentLoaded", () =>
 {
